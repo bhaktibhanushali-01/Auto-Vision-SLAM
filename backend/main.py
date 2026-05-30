@@ -49,7 +49,7 @@ def processing_loop():
         init_cap = cv2.VideoCapture(test_path)
         img_mode = test_path.endswith('.png') or test_path.endswith('.jpg')
     else:
-        init_cap = cv2.VideoCapture(0)
+        init_cap = cv2.VideoCapture(0,cv2.CAP_DSHOW) # Fallback to webcam
         img_mode = False
         
     with video_lock:
